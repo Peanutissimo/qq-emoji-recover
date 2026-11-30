@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "qq-emoji-recover"
 version = "0.1.0"
-description = "Recover QQ emoji cache files by real file signature, deduplicate them, and collect them into one folder."
+description = "QQ 表情吸尘器 (QQ Emoji Vacuum): recover sticker extensions and deduplicate your QQ cache."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }

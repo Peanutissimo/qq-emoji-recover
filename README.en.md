@@ -1,8 +1,8 @@
-# qq-emoji-recover
+# QQ 表情吸尘器 (QQ Emoji Vacuum)
 
 [简体中文](README.md)
 
-Recover QQ emoji cache files whose extensions are wrong, collect unique files into one folder, and write CSV reports.
+Collect stickers from the QQ cache, restore their correct extensions, and export one copy of each file. The default mode keeps your originals.
 
 QQ may save GIF, PNG, APNG, WEBP, JPEG, and other media files with misleading names such as `.jpg`, `.tmp`, `.jtmp`, or no extension. This tool ignores the filename, detects the real format from file signatures, renames the output extension, and deduplicates by SHA-256 content hash.
 

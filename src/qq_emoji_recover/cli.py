@@ -12,7 +12,7 @@ from .discovery import documents_dir, find_caches
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="qq-emoji-recover",
-        description="Collect QQ emoji cache files, restore extensions from real file signatures, and deduplicate by SHA-256.",
+        description="QQ 表情吸尘器：识别缓存中表情的真实格式，恢复后缀并去重导出。默认保留原文件。",
     )
     parser.add_argument(
         "sources",
