@@ -94,24 +94,6 @@ python -m qq_emoji_recover ..\Emoji -o ..\RecoveredEmoji --action move
 - `skipped_empty`：空文件。
 - `error`：读取或导出失败。
 
-## 适合上传 GitHub 的内容
-
-这个目录已经包含：
-
-- `pyproject.toml`：Python 包配置和命令行入口。
-- `src/qq_emoji_recover/`：工具源码。
-- `tests/`：基础测试。
-- `README.md` / `README.zh-CN.md`：使用说明。
-- `.gitignore`：忽略导出的大文件和本地缓存。
-- `LICENSE`：MIT 许可证。
-
-上传前可以运行：
-
-```powershell
-$env:PYTHONPATH = "src"
-python -m unittest discover -s tests
-```
-
 ## 说明
 
 - CSV 报告含有本机绝对路径，请保存在本地。MIT 许可证适用于工具代码，表情素材的权利归各自权利人所有。
