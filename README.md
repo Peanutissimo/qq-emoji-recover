@@ -33,6 +33,18 @@ python -m qq_emoji_recover --help
 
 ## 在 Windows 上找到 QQ 表情
 
+安装后直接运行 `qq-emoji-recover`。按序号选择账号的缓存目录，再选择全部表情、收藏原图、收到的表情或商城表情。核对来源、输出位置和操作后输入 `y` 开始。默认复制到当前目录的 `RecoveredEmoji`。找不到账号时，可以手动输入表情文件夹路径。
+
+```powershell
+# 只查看发现的目录
+qq-emoji-recover --list-paths
+
+# QQ 数据放在其他磁盘时，指定包含各账号文件夹的目录
+qq-emoji-recover --qq-root "D:\QQ数据\Tencent Files" --dry-run
+```
+
+直接运行源码时，用 `python -m qq_emoji_recover` 代替 `qq-emoji-recover`，参数相同。
+
 按 `Win + R`，输入 `shell:Personal` 打开当前用户的“文档”，再进入 `Tencent Files`，选择以自己 QQ 号命名的文件夹。Windows 版 NTQQ 的表情缓存通常在这里：
 
 ```text
@@ -47,16 +59,6 @@ python -m qq_emoji_recover --help
 | 表情商城缓存 | `Emoji\marketface`，部分文件采用专用格式，会被跳过 |
 
 如果改过存储位置，可在 QQ 设置中查看文件管理或存储位置，从实际的账号目录继续找 `nt_qq\nt_data\Emoji`。旧版 QQ 的目录结构随版本变化，可以先查看账号目录下的 `Image`。找到含图片文件的子目录后，把它作为输入路径。
-
-安装工具后，可在 PowerShell 中输入自己的 QQ 号，按默认位置试扫描：
-
-```powershell
-$qq = Read-Host '请输入 QQ 号'
-$emoji = Join-Path ([Environment]::GetFolderPath('MyDocuments')) "Tencent Files\$qq\nt_qq\nt_data\Emoji"
-if (Test-Path -LiteralPath $emoji -PathType Container) {
-    qq-emoji-recover "$emoji" -o .\RecoveredEmoji --dry-run
-}
-```
 
 ## 使用
 
