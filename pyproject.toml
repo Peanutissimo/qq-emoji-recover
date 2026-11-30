@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qq-emoji-recover"
+version = "0.1.0"
+description = "Recover QQ emoji cache files by real file signature, deduplicate them, and collect them into one folder."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+  { name = "qq-emoji-recover contributors" }
+]
+keywords = ["qq", "emoji", "sticker", "recover", "deduplicate", "magic-bytes"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Multimedia :: Graphics",
+  "Topic :: Utilities"
+]
+
+[project.scripts]
+qq-emoji-recover = "qq_emoji_recover.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
