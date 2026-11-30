@@ -31,6 +31,12 @@ $env:PYTHONPATH = "src"
 python -m qq_emoji_recover --help
 ```
 
+## Locate the QQ cache on Windows
+
+Press `Win + R` and enter `shell:Personal` to open your Documents folder. A common NTQQ cache path relative to Documents is `Tencent Files\<QQ number>\nt_qq\nt_data\Emoji`. Use the whole `Emoji` folder to scan all cached stickers, or choose `personal_emoji\Ori` for original favorites, `emoji-recv` for received stickers, or `marketface` for store packs. Some store files use an unsupported format.
+
+For a custom storage location, check the data directory in QQ settings. For older QQ versions, look under the account's `Image` folder and select the subfolder containing the images.
+
 ## Usage
 
 From the directory that contains `Emoji`:

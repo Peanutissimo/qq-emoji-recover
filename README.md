@@ -31,6 +31,33 @@ $env:PYTHONPATH = "src"
 python -m qq_emoji_recover --help
 ```
 
+## 在 Windows 上找到 QQ 表情
+
+按 `Win + R`，输入 `shell:Personal` 打开当前用户的“文档”，再进入 `Tencent Files`，选择以自己 QQ 号命名的文件夹。Windows 版 NTQQ 的表情缓存通常在这里：
+
+```text
+文档\Tencent Files\<QQ号>\nt_qq\nt_data\Emoji
+```
+
+| 想整理的内容 | 扫描哪个文件夹 |
+| --- | --- |
+| 全部已缓存的表情 | 整个 `Emoji` 文件夹 |
+| 自己收藏的表情原图 | `Emoji\personal_emoji\Ori` |
+| 聊天中收到的表情 | `Emoji\emoji-recv` |
+| 表情商城缓存 | `Emoji\marketface`，部分文件采用专用格式，会被跳过 |
+
+如果改过存储位置，可在 QQ 设置中查看文件管理或存储位置，从实际的账号目录继续找 `nt_qq\nt_data\Emoji`。旧版 QQ 的目录结构随版本变化，可以先查看账号目录下的 `Image`。找到含图片文件的子目录后，把它作为输入路径。
+
+安装工具后，可在 PowerShell 中输入自己的 QQ 号，按默认位置试扫描：
+
+```powershell
+$qq = Read-Host '请输入 QQ 号'
+$emoji = Join-Path ([Environment]::GetFolderPath('MyDocuments')) "Tencent Files\$qq\nt_qq\nt_data\Emoji"
+if (Test-Path -LiteralPath $emoji -PathType Container) {
+    qq-emoji-recover "$emoji" -o .\RecoveredEmoji --dry-run
+}
+```
+
 ## 使用
 
 以下命令在项目根目录运行，需要 Python 3.9 或更高版本。假设缓存目录 `Emoji` 与项目目录同级。
